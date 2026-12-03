@@ -1,0 +1,16 @@
+name: golang-pipeline
+
+on: push
+jobs:
+  test:
+    runs-on: ubunty:latest
+    container: golang:1.22
+    steps:
+      - uses: actions/checkout@4
+
+      - name: Run Unit Test
+        run: GOOS=linux GOARCH=amd64 go test
+
+      - name: Vet
+        run: |
+          go vet ./...
